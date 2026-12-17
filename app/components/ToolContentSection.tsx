@@ -156,7 +156,7 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
                     className={`w-6 h-6 transition-colors ${
                       (hoverRating !== null ? star <= hoverRating : star <= (userRating || 5))
                         ? "fill-brand-gold text-brand-gold"
-                        : "text-neutral-600"
+                        : "text-neutral-400"
                     }`}
                   />
                 </button>
@@ -164,23 +164,23 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
             </div>
             <div>
               <div className="flex items-center justify-center sm:justify-start gap-2">
-                <span className="text-base font-extrabold text-white">Rate this utility</span>
+                <span className="text-lg font-extrabold text-white">Rate this utility</span>
                 {hasRated && (
-                  <span className="text-xs text-brand-gold font-mono font-bold">(Rated {userRating}.0 / 5.0)</span>
+                  <span className="text-sm text-brand-gold font-mono font-bold">(Rated {userRating}.0 / 5.0)</span>
                 )}
               </div>
-              <p className="text-xs text-brand-muted font-medium">
+              <p className="text-sm text-neutral-300 font-medium">
                 {hasRated ? "Thank you for rating this tool!" : "Click stars to rate your user experience"}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-medium">
-              <Check className="w-3.5 h-3.5 stroke-[3]" /> 100% Client-Side
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-mono font-semibold">
+              <Check className="w-4 h-4 stroke-[3]" /> 100% Client-Side
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-xs font-mono font-medium">
-              <Sparkles className="w-3.5 h-3.5" /> Free & Unlimited
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-sm font-mono font-semibold">
+              <Sparkles className="w-4 h-4" /> Free &amp; Unlimited
             </span>
           </div>
         </div>
@@ -188,20 +188,20 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
         {/* 2. CORE VALUE PROPOSITION & IN-DEPTH TECHNICAL OVERVIEW */}
         <section className="space-y-6 text-left">
           <div className="space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> Built For Privacy &amp; Performance
+            <span className="text-xs font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4" /> Built For Privacy &amp; Performance
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Why Professionals Rely on {tool.title}
             </h2>
             {seo.overview && seo.overview.length > 0 ? (
-              <div className="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+              <div className="space-y-3.5 text-sm sm:text-base text-neutral-300 font-normal leading-relaxed max-w-4xl">
                 {seo.overview.map((para, pIdx) => (
                   <p key={pIdx}>{para}</p>
                 ))}
               </div>
             ) : (
-              <p className="text-xs sm:text-sm text-neutral-400 font-light max-w-3xl">
+              <p className="text-sm sm:text-base text-neutral-300 font-normal max-w-3xl leading-relaxed">
                 Unlike traditional cloud utilities that transfer your confidential documents over the network, Resizer Tools executes all transformations in zero-trust, local browser memory.
               </p>
             )}
@@ -210,12 +210,12 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
           {seo.features && seo.features.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
               {seo.features.map((feat, fIdx) => (
-                <div key={fIdx} className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-gold/30 transition-all space-y-2 group">
+                <div key={fIdx} className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-gold/30 transition-all space-y-2.5 group">
                   <div className="w-8 h-8 rounded-xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold text-xs font-mono font-bold">
                     0{fIdx + 1}
                   </div>
-                  <h3 className="text-sm font-bold text-white tracking-tight">{feat.title}</h3>
-                  <p className="text-xs text-neutral-400 leading-relaxed font-light">{feat.desc}</p>
+                  <h3 className="text-base font-bold text-white tracking-tight">{feat.title}</h3>
+                  <p className="text-sm text-neutral-300 leading-relaxed font-normal">{feat.desc}</p>
                 </div>
               ))}
             </div>
@@ -225,8 +225,8 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
                 <div className="w-12 h-12 rounded-2xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold group-hover:scale-110 transition-transform">
                   <Zap className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-white tracking-tight">Instant Local Processing</h3>
-                <p className="text-xs text-neutral-400 leading-relaxed font-light">
+                <h3 className="text-lg font-bold text-white tracking-tight">Instant Local Processing</h3>
+                <p className="text-sm text-neutral-300 leading-relaxed font-normal">
                   No server upload queues, network timeouts, or bandwidth throttling. Operations complete in milliseconds directly on your CPU/GPU.
                 </p>
               </div>
@@ -235,8 +235,8 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
                 <div className="w-12 h-12 rounded-2xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold group-hover:scale-110 transition-transform">
                   <Layers className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-white tracking-tight">High Fidelity &amp; Lossless Precision</h3>
-                <p className="text-xs text-neutral-400 leading-relaxed font-light">
+                <h3 className="text-lg font-bold text-white tracking-tight">High Fidelity &amp; Lossless Precision</h3>
+                <p className="text-sm text-neutral-300 leading-relaxed font-normal">
                   Native HTML5 Canvas rendering and WebAssembly vector compilation preserve vector clarity, font glyphs, and color profiles accurately.
                 </p>
               </div>
@@ -245,8 +245,8 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
                 <div className="w-12 h-12 rounded-2xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold group-hover:scale-110 transition-transform">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-white tracking-tight">Zero-Log Data Privacy</h3>
-                <p className="text-xs text-neutral-400 leading-relaxed font-light">
+                <h3 className="text-lg font-bold text-white tracking-tight">Zero-Log Data Privacy</h3>
+                <p className="text-sm text-neutral-300 leading-relaxed font-normal">
                   Financial records, tax returns, passport scans, and contracts remain strictly confined to your physical machine with no remote database persistence.
                 </p>
               </div>
@@ -257,13 +257,13 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
         {/* 3. STEP-BY-STEP "HOW TO USE" GUIDE */}
         <section className="space-y-8 text-left bg-gradient-to-b from-white/[0.02] to-transparent p-8 md:p-10 rounded-3xl border border-white/5">
           <div className="space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> Quick Guide
+            <span className="text-xs font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4" /> Quick Guide
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               How to use {tool.title} Online for Free
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light max-w-3xl">
+            <p className="text-sm sm:text-base text-neutral-300 font-normal max-w-3xl">
               Follow these simple steps to process your files in seconds without installing any software or waiting for uploads:
             </p>
           </div>
@@ -271,20 +271,20 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {seo.steps.map((stepText, idx) => (
               <div key={idx} className="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-3 relative overflow-hidden">
-                <div className="w-8 h-8 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-brand-gold font-bold font-mono text-sm">
+                <div className="w-9 h-9 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-brand-gold font-bold font-mono text-sm">
                   {idx + 1}
                 </div>
-                <p className="text-xs text-neutral-300 font-light leading-relaxed">
+                <p className="text-sm text-neutral-200 font-normal leading-relaxed">
                   {stepText}
                 </p>
-                <div className="absolute top-2 right-3 font-mono text-[9px] text-white/10 font-black">
+                <div className="absolute top-2.5 right-3 font-mono text-xs text-white/10 font-black">
                   STEP 0{idx + 1}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-white/5 text-xs text-neutral-400 leading-relaxed font-light space-y-3">
+          <div className="pt-4 border-t border-white/5 text-sm text-neutral-300 leading-relaxed font-normal space-y-3">
             <p>
               The <strong>{tool.title}</strong> on Resizer Tools is built for fast, everyday productivity. Whether you are prepping documents for work, submitting official forms, creating App Store screenshots, or optimizing photos for the web, everything happens right inside your browser.
             </p>
@@ -297,51 +297,51 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
         {/* 4. TECHNICAL SPECIFICATIONS & BROWSER COMPATIBILITY MATRIX */}
         <section className="space-y-6 text-left">
           <div className="space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5" /> Technical Specifications
+            <span className="text-xs font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
+              <Globe className="w-4 h-4" /> Technical Specifications
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Architecture, Engine &amp; Compatibility
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
+            <p className="text-sm sm:text-base text-neutral-300 font-normal">
               Detailed technical overview of execution parameters, supported file formats, cryptographic safeguards, and browser engine requirements.
             </p>
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
-            <table className="w-full text-left text-xs text-neutral-300">
-              <thead className="bg-white/5 text-brand-gold font-mono uppercase text-[10px] tracking-wider border-b border-white/10">
+            <table className="w-full text-left text-sm text-neutral-200">
+              <thead className="bg-white/5 text-brand-gold font-mono uppercase text-xs font-bold tracking-wider border-b border-white/10">
                 <tr>
-                  <th className="py-3 px-4 sm:px-6">Specification Parameter</th>
-                  <th className="py-3 px-4 sm:px-6">Implementation Standard</th>
-                  <th className="py-3 px-4 sm:px-6">Performance &amp; Security Guarantee</th>
+                  <th className="py-3.5 px-4 sm:px-6">Specification Parameter</th>
+                  <th className="py-3.5 px-4 sm:px-6">Implementation Standard</th>
+                  <th className="py-3.5 px-4 sm:px-6">Performance &amp; Security Guarantee</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 font-light">
+              <tbody className="divide-y divide-white/5 font-normal">
                 <tr>
-                  <td className="py-3.5 px-4 sm:px-6 font-medium text-white">Execution Environment</td>
-                  <td className="py-3.5 px-4 sm:px-6 font-mono text-brand-gold">Client-Side JavaScript / WebAssembly</td>
-                  <td className="py-3.5 px-4 sm:px-6">Zero bytes dispatched to external cloud servers</td>
+                  <td className="py-4 px-4 sm:px-6 font-semibold text-white">Execution Environment</td>
+                  <td className="py-4 px-4 sm:px-6 font-mono text-brand-gold font-medium">Client-Side JavaScript / WebAssembly</td>
+                  <td className="py-4 px-4 sm:px-6">Zero bytes dispatched to external cloud servers</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 sm:px-6 font-medium text-white">Supported Input / Output</td>
-                  <td className="py-3.5 px-4 sm:px-6 font-mono text-neutral-200">{specs.formats}</td>
-                  <td className="py-3.5 px-4 sm:px-6">{specs.formatNote}</td>
+                  <td className="py-4 px-4 sm:px-6 font-semibold text-white">Supported Input / Output</td>
+                  <td className="py-4 px-4 sm:px-6 font-mono text-neutral-200">{specs.formats}</td>
+                  <td className="py-4 px-4 sm:px-6">{specs.formatNote}</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 sm:px-6 font-medium text-white">Offline Capability (PWA)</td>
-                  <td className="py-3.5 px-4 sm:px-6 font-mono text-emerald-400">Supported via Service Worker cache</td>
-                  <td className="py-3.5 px-4 sm:px-6">Fully functional with no active network or Wi-Fi connection</td>
+                  <td className="py-4 px-4 sm:px-6 font-semibold text-white">Offline Capability (PWA)</td>
+                  <td className="py-4 px-4 sm:px-6 font-mono text-emerald-400 font-medium">Supported via Service Worker cache</td>
+                  <td className="py-4 px-4 sm:px-6">Fully functional with no active network or Wi-Fi connection</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 sm:px-6 font-medium text-white">Processing Architecture</td>
-                  <td className="py-3.5 px-4 sm:px-6 font-mono text-neutral-200">{specs.engine}</td>
-                  <td className="py-3.5 px-4 sm:px-6">{specs.engineNote}</td>
+                  <td className="py-4 px-4 sm:px-6 font-semibold text-white">Processing Architecture</td>
+                  <td className="py-4 px-4 sm:px-6 font-mono text-neutral-200">{specs.engine}</td>
+                  <td className="py-4 px-4 sm:px-6">{specs.engineNote}</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 sm:px-6 font-medium text-white">Memory Lifecycle</td>
-                  <td className="py-3.5 px-4 sm:px-6 font-mono text-neutral-200">Transient Blob &amp; TypedArray Buffers</td>
-                  <td className="py-3.5 px-4 sm:px-6">Auto-garbage collected upon tab dismissal</td>
+                  <td className="py-4 px-4 sm:px-6 font-semibold text-white">Memory Lifecycle</td>
+                  <td className="py-4 px-4 sm:px-6 font-mono text-neutral-200">Transient Blob &amp; TypedArray Buffers</td>
+                  <td className="py-4 px-4 sm:px-6">Auto-garbage collected upon tab dismissal</td>
                 </tr>
               </tbody>
             </table>
@@ -351,44 +351,44 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
         {/* 5. PRACTICAL REAL-WORLD USE CASES */}
         <section className="space-y-6 text-left">
           <div className="space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5" /> Professional Workflows
+            <span className="text-xs font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
+              <Layers className="w-4 h-4" /> Professional Workflows
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Practical Use Cases for {tool.title}
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
+            <p className="text-sm sm:text-base text-neutral-300 font-normal">
               See how different professionals, businesses, and everyday users streamline their digital workflows with {tool.title}.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {specs.useCases.map((uc, uIdx) => (
-              <div key={uIdx} className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <div key={uIdx} className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2.5">
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
                   {uc.title}
                 </h3>
-                <p className="text-xs text-neutral-400 font-light leading-relaxed">
+                <p className="text-sm text-neutral-300 font-normal leading-relaxed">
                   {uc.body}
                 </p>
               </div>
             ))}
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2.5">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
                 Remote Teams &amp; Low-Connectivity Travel
               </h3>
-              <p className="text-xs text-neutral-400 font-light leading-relaxed">
+              <p className="text-sm text-neutral-300 font-normal leading-relaxed">
                 Execute {tool.title.toLowerCase()} operations cleanly on laptops, tablets, or smartphones during flights or restricted corporate VPN environments without cloud uploads.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2.5">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
                 Compliance-Strict GDPR &amp; Zero-Log Auditing
               </h3>
-              <p className="text-xs text-neutral-400 font-light leading-relaxed">
+              <p className="text-sm text-neutral-300 font-normal leading-relaxed">
                 Maintain 100% data ownership when handling regulated records—your files remain in volatile browser RAM and never traverse third-party storage servers.
               </p>
             </div>
@@ -398,16 +398,16 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
         {/* ️ 6. YOUR PRIVACY, OUR CORE COMMITMENT TRUST SECTION */}
         <section className="p-8 md:p-10 rounded-3xl bg-gradient-to-r from-brand-gold/10 via-brand-obsidian to-black border border-brand-gold/25 text-left flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/20 text-brand-gold font-mono text-[10px] font-bold uppercase tracking-wider">
-              <Lock className="w-3.5 h-3.5" /> Privacy Guarantee
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-gold/20 text-brand-gold font-mono text-xs font-bold uppercase tracking-wider">
+              <Lock className="w-4 h-4" /> Privacy Guarantee
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Your Files Stay on Your Device
             </h2>
-            <p className="text-xs text-neutral-300 leading-relaxed font-light">
+            <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-normal">
               Most online file converters upload your personal documents and photos to their cloud servers. Resizer Tools runs entirely inside your browser memory, so your files are never transferred over the internet.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-neutral-300">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-neutral-200 font-medium">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0" />
                 <span>Zero Server Uploads &amp; Zero Logs</span>
@@ -427,23 +427,23 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
             </div>
           </div>
 
-          <div className="w-36 h-36 rounded-3xl bg-brand-gold/10 border border-brand-gold/30 flex flex-col items-center justify-center text-center p-4 shrink-0 shadow-premium-gold">
+          <div className="w-40 h-40 rounded-3xl bg-brand-gold/10 border border-brand-gold/30 flex flex-col items-center justify-center text-center p-4 shrink-0 shadow-premium-gold">
             <ShieldCheck className="w-12 h-12 text-brand-gold mb-2" />
-            <span className="text-[11px] font-extrabold text-white">100% PRIVATE</span>
-            <span className="text-[9px] text-brand-muted font-mono">ZERO UPLOADS</span>
+            <span className="text-sm font-extrabold text-white">100% PRIVATE</span>
+            <span className="text-xs text-neutral-300 font-mono font-semibold">ZERO UPLOADS</span>
           </div>
         </section>
 
         {/* 7. INTERACTIVE ACCORDION FAQ SECTION */}
         <section className="space-y-6 text-left">
           <div className="space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5" /> Frequently Asked Questions
+            <span className="text-xs font-mono uppercase tracking-widest text-brand-gold font-bold flex items-center gap-1.5">
+              <Globe className="w-4 h-4" /> Frequently Asked Questions
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Got Questions? We&apos;ve Got Answers
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light">
+            <p className="text-sm sm:text-base text-neutral-300 font-normal">
               Helpful answers about {tool.title} privacy, file limits, browser compatibility, and offline usage.
             </p>
           </div>
@@ -456,15 +456,15 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
                 className="group rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors overflow-hidden"
               >
                 <summary className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer list-none select-none focus:outline-none">
-                  <span className="text-sm font-bold text-white flex items-center gap-2.5">
-                    <span className="text-brand-gold font-mono text-xs">Q{idx + 1}.</span> {item.q}
+                  <span className="text-base font-bold text-white flex items-center gap-2.5">
+                    <span className="text-brand-gold font-mono text-sm">Q{idx + 1}.</span> {item.q}
                   </span>
-                  <div className="p-1 rounded-lg bg-white/5 text-brand-muted shrink-0">
+                  <div className="p-1.5 rounded-lg bg-white/5 text-neutral-300 shrink-0">
                     <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
                   </div>
                 </summary>
 
-                <div className="px-5 pb-5 pt-2 text-xs text-neutral-300 font-light leading-relaxed border-t border-white/5">
+                <div className="px-5 pb-5 pt-3 text-sm sm:text-base text-neutral-200 font-normal leading-relaxed border-t border-white/5">
                   <p>{item.a}</p>
                 </div>
               </details>
@@ -476,10 +476,10 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
         <section className="space-y-6 text-left pt-6 border-t border-white/5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-brand-gold font-bold">Related Utilities</span>
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Explore More Free Web Tools</h2>
+              <span className="text-xs font-mono uppercase tracking-widest text-brand-gold font-bold">Related Utilities</span>
+              <h2 className="text-2xl font-extrabold text-white tracking-tight">Explore More Free Web Tools</h2>
             </div>
-            <Link href="/#studio" className="text-xs font-mono text-brand-gold hover:underline flex items-center gap-1">
+            <Link href="/#studio" className="text-sm font-mono font-bold text-brand-gold hover:underline flex items-center gap-1">
               View All {toolsData.length} Tools →
             </Link>
           </div>
@@ -493,17 +493,17 @@ export default function ToolContentSection({ tool }: ToolContentSectionProps) {
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-brand-gold/15 text-brand-gold uppercase">
+                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-brand-gold/15 text-brand-gold uppercase">
                       {rel.category || "Utility"}
                     </span>
-                    <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:text-brand-gold group-hover:translate-x-1 transition-all" />
+                    <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-brand-gold group-hover:translate-x-1 transition-all" />
                   </div>
-                  <h3 className="text-sm font-bold text-white group-hover:text-brand-gold transition-colors">{rel.title}</h3>
-                  <p className="text-xs text-neutral-400 font-light line-clamp-2">{rel.subtitle || rel.desc}</p>
+                  <h3 className="text-base font-bold text-white group-hover:text-brand-gold transition-colors">{rel.title}</h3>
+                  <p className="text-sm text-neutral-300 font-normal line-clamp-2">{rel.subtitle || rel.desc}</p>
                 </div>
-                <div className="pt-3 border-t border-white/5 mt-3 flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <div className="pt-3 border-t border-white/5 mt-3 flex items-center justify-between text-xs font-mono text-neutral-300">
                   <span>100% Free</span>
-                  <span className="text-emerald-400 font-medium">Offline Ready</span>
+                  <span className="text-emerald-400 font-semibold">Offline Ready</span>
                 </div>
               </Link>
             ))}

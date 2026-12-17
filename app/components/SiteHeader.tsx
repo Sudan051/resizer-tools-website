@@ -41,7 +41,7 @@ export default function SiteHeader({ currentPath }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6 text-xs lg:text-sm text-brand-muted font-medium">
+        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6 text-sm text-neutral-200 font-medium">
           {navItems.map((item) => {
             const isActive = currentPath === item.href;
             return (
@@ -64,9 +64,9 @@ export default function SiteHeader({ currentPath }: SiteHeaderProps) {
           <ThemeToggle />
           <Link
             href="/app"
-            className="flex items-center gap-1.5 bg-gradient-to-r from-brand-gold to-brand-gold-dark text-black font-semibold text-xs px-3.5 py-2 rounded-full shadow-premium-gold hover:scale-105 transition-transform"
+            className="flex items-center gap-1.5 bg-gradient-to-r from-brand-gold to-brand-gold-dark text-black font-semibold text-sm px-4 py-2 rounded-full shadow-premium-gold hover:scale-105 transition-transform"
           >
-            <Download className="w-3.5 h-3.5 stroke-[2.5]" />
+            <Download className="w-4 h-4 stroke-[2.5]" />
             <span className="hidden sm:inline">Mobile App</span>
             <span className="sm:hidden">App</span>
           </Link>
@@ -74,7 +74,7 @@ export default function SiteHeader({ currentPath }: SiteHeaderProps) {
       </div>
 
       {/* Compact mobile navigation row for effortless crawlability & UX on small screens */}
-      <nav aria-label="Mobile Quick Navigation" className="md:hidden border-t border-white/5 px-4 py-2 flex items-center gap-4 overflow-x-auto scrollbar-none text-xs text-brand-muted font-medium">
+      <nav aria-label="Mobile Quick Navigation" className="md:hidden border-t border-white/5 px-4 py-2.5 flex items-center gap-5 overflow-x-auto scrollbar-none text-sm text-neutral-200 font-medium">
         {navItems.map((item) => (
           <Link key={item.href} href={item.href} className="whitespace-nowrap hover:text-brand-gold transition-colors">
             {item.label}

@@ -1,6 +1,10 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useSyncExternalStore } from "react";
+import {
+  ImageBeforeAfter,
+  ImageAssetMeta,
+} from "./BeforeAfterPreview";
 import {
   Camera,
   Upload,
@@ -77,8 +81,8 @@ const ID_PRESETS = [
 ];
 
 function IdPhotoCameraWorkspace() {
-  const [sourceUrl, setSourceUrl] = useState<string | null>(null);
-  const [outputUrl, setOutputUrl] = useState<string | null>(null);
+  const [sourceMeta, setSourceMeta] = useState<ImageAssetMeta | null>(null);
+  const [outputMeta, setOutputMeta] = useState<ImageAssetMeta | null>(null);
   const [presetId, setPresetId] = useState<string>("us_2x2");
   const [zoom, setZoom] = useState<number>(100);
   const [cameraActive, setCameraActive] = useState(false);
@@ -134,10 +138,23 @@ function IdPhotoCameraWorkspace() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.drawImage(video, 0, 0);
-    const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
-    setSourceUrl(dataUrl);
-    setOutputUrl(null);
-    stopCamera();
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        setSourceMeta({
+          url,
+          sizeBytes: blob.size,
+          width: video.videoWidth,
+          height: video.videoHeight,
+          format: "CAMERA JPG",
+        });
+        setOutputMeta(null);
+        stopCamera();
+      },
+      "image/jpeg",
+      0.95
+    );
   };
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -145,12 +162,22 @@ function IdPhotoCameraWorkspace() {
     if (!file) return;
     stopCamera();
     const url = URL.createObjectURL(file);
-    setSourceUrl(url);
-    setOutputUrl(null);
+    const img = new window.Image();
+    img.onload = () => {
+      setSourceMeta({
+        url,
+        sizeBytes: file.size,
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        format: file.name.split(".").pop()?.toUpperCase() || "IMG",
+      });
+      setOutputMeta(null);
+    };
+    img.src = url;
   };
 
   const generateIdPhoto = () => {
-    if (!sourceUrl) return;
+    if (!sourceMeta) return;
     const preset = ID_PRESETS.find((p) => p.id === presetId) || ID_PRESETS[0];
     const img = new window.Image();
     img.onload = () => {
@@ -181,9 +208,23 @@ function IdPhotoCameraWorkspace() {
       const dy = (preset.h - drawH) * 0.35;
       ctx.drawImage(img, dx, dy, drawW, drawH);
 
-      setOutputUrl(canvas.toDataURL("image/jpeg", 0.94));
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) return;
+          const outUrl = URL.createObjectURL(blob);
+          setOutputMeta({
+            url: outUrl,
+            sizeBytes: blob.size,
+            width: preset.w,
+            height: preset.h,
+            format: "300 DPI JPG",
+          });
+        },
+        "image/jpeg",
+        0.94
+      );
     };
-    img.src = sourceUrl;
+    img.src = sourceMeta.url;
   };
 
   const selectedPreset = ID_PRESETS.find((p) => p.id === presetId) || ID_PRESETS[0];
@@ -253,42 +294,44 @@ function IdPhotoCameraWorkspace() {
         )}
       </div>
 
-      {sourceUrl && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {sourceMeta && (
+        <div className="space-y-4">
           <div className="bg-black/40 border border-white/10 rounded-2xl p-4 space-y-3">
-            <div>
-              <label className="block text-[10px] font-mono uppercase tracking-wider text-brand-muted mb-1.5">
-                Passport / Visa Standard
-              </label>
-              <select
-                value={presetId}
-                onChange={(e) => {
-                  setPresetId(e.target.value);
-                  setOutputUrl(null);
-                }}
-                className="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-gold"
-              >
-                {ID_PRESETS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs font-mono mb-1">
-                <span className="text-brand-muted">Framing Zoom:</span>
-                <span className="text-brand-gold font-bold">{zoom}%</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[10px] font-mono uppercase tracking-wider text-brand-muted mb-1.5">
+                  Passport / Visa Standard
+                </label>
+                <select
+                  value={presetId}
+                  onChange={(e) => {
+                    setPresetId(e.target.value);
+                    setOutputMeta(null);
+                  }}
+                  className="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-gold"
+                >
+                  {ID_PRESETS.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
               </div>
-              <input
-                type="range"
-                min="80"
-                max="180"
-                value={zoom}
-                onChange={(e) => setZoom(Number(e.target.value))}
-                className="w-full accent-brand-gold bg-white/10 rounded-lg h-1.5 cursor-pointer"
-              />
+
+              <div>
+                <div className="flex justify-between text-xs font-mono mb-1.5">
+                  <span className="text-brand-muted">Framing Zoom:</span>
+                  <span className="text-brand-gold font-bold">{zoom}%</span>
+                </div>
+                <input
+                  type="range"
+                  min="80"
+                  max="180"
+                  value={zoom}
+                  onChange={(e) => setZoom(Number(e.target.value))}
+                  className="w-full accent-brand-gold bg-white/10 rounded-lg h-1.5 cursor-pointer"
+                />
+              </div>
             </div>
 
             <button
@@ -296,30 +339,27 @@ function IdPhotoCameraWorkspace() {
               onClick={generateIdPhoto}
               className="w-full bg-white/10 hover:bg-brand-gold/20 border border-brand-gold/30 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer transition-colors"
             >
-              Generate {selectedPreset.w}x{selectedPreset.h} ID Photo
+              Generate {selectedPreset.w}x{selectedPreset.h} ID Photo &amp; Compare
             </button>
           </div>
 
-          <div className="bg-black/40 border border-white/10 rounded-2xl p-4 flex flex-col items-center justify-between space-y-3">
-            <span className="text-[10px] font-mono uppercase text-brand-muted">
-              {outputUrl ? `Exported Standard (${selectedPreset.w}x${selectedPreset.h} px)` : "Source Preview"}
-            </span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={outputUrl || sourceUrl}
-              alt="ID Portrait Preview"
-              className="max-h-52 w-auto rounded-xl border border-white/15 bg-white object-contain"
-            />
-            {outputUrl && (
-              <a
-                href={outputUrl}
-                download={`id_photo_${selectedPreset.w}x${selectedPreset.h}.jpg`}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-gold to-brand-gold-dark text-black font-extrabold text-xs py-2.5 rounded-xl shadow-premium-gold"
-              >
-                <Download className="w-3.5 h-3.5" /> Download 300 DPI ID Photo
-              </a>
-            )}
-          </div>
+          <ImageBeforeAfter
+            before={sourceMeta}
+            after={outputMeta}
+            beforeTitle="Before (Original Photo)"
+            afterTitle={`After (${selectedPreset.w}×${selectedPreset.h} Standard)`}
+            afterPlaceholder="Select your passport/visa standard and click Generate above to inspect the cropped photo before downloading."
+          />
+
+          {outputMeta && (
+            <a
+              href={outputMeta.url}
+              download={`id_photo_${selectedPreset.w}x${selectedPreset.h}.jpg`}
+              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-gold to-brand-gold-dark text-black font-extrabold text-xs py-2.5 rounded-xl shadow-premium-gold"
+            >
+              <Download className="w-3.5 h-3.5" /> Download 300 DPI ID Photo
+            </a>
+          )}
         </div>
       )}
     </div>
@@ -573,7 +613,11 @@ function NfcStudioWorkspace() {
   const fits215 = byteLength <= 504;
   const fits216 = byteLength <= 888;
 
-  const supportsWebNfc = typeof window !== "undefined" && "NDEFReader" in window;
+  const supportsWebNfc = useSyncExternalStore(
+    () => () => {},
+    () => "NDEFReader" in window,
+    () => false
+  );
 
   const handleReadNfc = async () => {
     setStatusMsg(null);

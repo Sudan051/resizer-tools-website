@@ -157,37 +157,39 @@ export default async function ToolSlugPage({ params }: { params: Promise<{ slug:
       />
 
       {/* TOP NAVIGATION NAVBAR */}
-      <nav className="fixed top-0 left-0 right-0 z-50 h-16 glass-panel flex items-center justify-between px-6 md:px-12 border-b border-white/5">
-        <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-wide text-lg cursor-pointer">
+      <nav className="fixed top-0 left-0 right-0 z-50 h-16 glass-panel border-b border-white/10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto h-full flex items-center justify-between gap-2 lg:gap-4">
+        <Link href="/" className="flex items-center gap-2 font-semibold tracking-wide text-base lg:text-lg cursor-pointer shrink-0 whitespace-nowrap">
           <Image 
             src="/logo.png" 
             alt="RT Smart Tools Logo" 
             width={32} 
             height={32} 
-            className="rounded-lg border border-brand-gold/30 shadow-sm" 
+            className="rounded-lg border border-brand-gold/30 shadow-sm shrink-0" 
             priority 
           />
-          <span className="font-bold tracking-tight">
+          <span className="font-bold tracking-tight whitespace-nowrap">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand-gold-light via-brand-gold to-brand-gold-dark font-black">RESIZER</span>{" "}
             <span className="text-white">TOOLS</span>
           </span>
         </Link>
-        <div className="hidden md:flex items-center gap-8 text-sm text-brand-muted font-medium">
-          <Link href="/#studio" className="hover:text-white transition-colors">All Tools ({toolsData.length})</Link>
-          <Link href="/blog" className="text-brand-gold hover:text-white font-semibold flex items-center gap-1 transition-colors">Blog &amp; Guides</Link>
-          <Link href="/about" className="hover:text-white transition-colors">About Us</Link>
-          <Link href="/editorial" className="hover:text-white transition-colors">Editorial</Link>
-          <Link href="/help" className="hover:text-white transition-colors">Help</Link>
-          <Link href="/app" className="hover:text-white transition-colors">Mobile App</Link>
+        <div className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-8 text-xs lg:text-sm text-neutral-200 font-medium whitespace-nowrap">
+          <Link href="/#studio" className="hover:text-white transition-colors whitespace-nowrap">All Tools ({toolsData.length})</Link>
+          <Link href="/blog" className="text-brand-gold hover:text-white font-semibold flex items-center gap-1 transition-colors whitespace-nowrap">Blog &amp; Guides</Link>
+          <Link href="/about" className="hover:text-white transition-colors whitespace-nowrap">About Us</Link>
+          <Link href="/editorial" className="hover:text-white transition-colors hidden lg:inline-block whitespace-nowrap">Editorial</Link>
+          <Link href="/help" className="hover:text-white transition-colors whitespace-nowrap">Help</Link>
+          <Link href="/app" className="hover:text-white transition-colors hidden xl:inline-block whitespace-nowrap">Mobile App</Link>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 shrink-0">
           <ThemeToggle />
           <Link 
             href="/app" 
-            className="flex items-center gap-2 bg-gradient-to-r from-brand-gold to-brand-gold-dark text-black font-semibold text-xs px-4 py-2 rounded-full shadow-premium-gold hover:scale-105 transition-transform cursor-pointer"
+            className="flex items-center gap-1.5 bg-gradient-to-r from-brand-gold to-brand-gold-dark text-black font-semibold text-xs lg:text-sm px-3 sm:px-4 py-2 rounded-full shadow-premium-gold hover:scale-105 transition-transform cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Download className="w-3.5 h-3.5 stroke-[3]" /> Download App
+            <Download className="w-4 h-4 stroke-[2.5] shrink-0" /> <span className="hidden sm:inline">Download</span> App
           </Link>
+        </div>
         </div>
       </nav>
 
@@ -201,12 +203,12 @@ export default async function ToolSlugPage({ params }: { params: Promise<{ slug:
           {tool.title} <span className="bg-gradient-to-r from-brand-gold via-brand-gold-light to-brand-gold-dark bg-clip-text text-transparent">Online &amp; Offline</span>
         </h1>
 
-        <p className="text-sm sm:text-base text-brand-muted max-w-2xl mx-auto font-light leading-relaxed">
+        <p className="text-base sm:text-lg text-neutral-300 max-w-2xl mx-auto font-normal leading-relaxed">
           {((tool.subtitle || tool.desc || "").trim().replace(/\.$/, ""))}. Process your assets 100% locally in browser memory with zero server uploads and maximum speed.
         </p>
 
         {/* Trust Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-brand-muted pt-2 font-mono">
+        <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-neutral-300 pt-2 font-mono font-medium">
           <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-brand-gold" /> 100% Client-Side Memory</span>
           <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-brand-gold" /> Zero Server Uploads</span>
           <span className="flex items-center gap-1.5"><Smartphone className="w-4 h-4 text-brand-gold" /> Works Completely Offline</span>

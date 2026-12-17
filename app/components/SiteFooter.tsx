@@ -24,16 +24,16 @@ export default function SiteFooter() {
                 Resizer Tools
               </span>
             </Link>
-            <p className="text-xs text-neutral-400 font-light leading-relaxed">
+            <p className="text-sm text-neutral-300 font-normal leading-relaxed">
               Free, privacy-first web tools to edit PDFs, compress photos, generate QR codes, and create screenshots—processed 100% locally on your device.
             </p>
-            <div className="space-y-2 pt-2 text-[11px] font-mono text-neutral-400">
+            <div className="space-y-2 pt-2 text-xs font-mono font-semibold text-neutral-300">
               <div className="flex items-center gap-2 text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 <span>Client-Side Engine Active</span>
               </div>
               <div className="flex items-center gap-1.5 text-brand-gold">
-                <ShieldCheck className="w-3.5 h-3.5" />
+                <ShieldCheck className="w-4 h-4" />
                 <span>Zero Server Uploads</span>
               </div>
             </div>
@@ -41,10 +41,10 @@ export default function SiteFooter() {
 
           {/* Column 2: Popular Image Utilities */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold font-mono text-white uppercase tracking-wider flex items-center gap-2">
-              <ImageIcon className="w-3.5 h-3.5 text-brand-gold" /> Image Utilities
+            <h4 className="text-sm font-bold font-mono text-white uppercase tracking-wider flex items-center gap-2">
+              <ImageIcon className="w-4 h-4 text-brand-gold" /> Image Utilities
             </h4>
-            <ul className="space-y-2 text-xs text-neutral-400">
+            <ul className="space-y-2.5 text-sm text-neutral-300">
               <li><Link href="/image-compressor" className="hover:text-brand-gold transition-colors">Image Compressor</Link></li>
               <li><Link href="/image-resizer" className="hover:text-brand-gold transition-colors">Image Resizer</Link></li>
               <li><Link href="/crop-image" className="hover:text-brand-gold transition-colors">Crop Image</Link></li>
@@ -63,10 +63,10 @@ export default function SiteFooter() {
 
           {/* Column 3: Advanced PDF Studio */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold font-mono text-white uppercase tracking-wider flex items-center gap-2">
-              <FileText className="w-3.5 h-3.5 text-brand-gold" /> PDF Studio
+            <h4 className="text-sm font-bold font-mono text-white uppercase tracking-wider flex items-center gap-2">
+              <FileText className="w-4 h-4 text-brand-gold" /> PDF Studio
             </h4>
-            <ul className="space-y-2 text-xs text-neutral-400">
+            <ul className="space-y-2.5 text-sm text-neutral-300">
               <li><Link href="/merge-pdf" className="hover:text-brand-gold transition-colors">Merge PDF Files</Link></li>
               <li><Link href="/pdf-to-word" className="hover:text-brand-gold transition-colors">PDF to Word</Link></li>
               <li><Link href="/pdf-to-excel" className="hover:text-brand-gold transition-colors">PDF to Excel</Link></li>
@@ -92,13 +92,13 @@ export default function SiteFooter() {
 
           {/* Column 4: Generators & Productivity */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold font-mono text-white uppercase tracking-wider flex items-center gap-2">
-              <Zap className="w-3.5 h-3.5 text-brand-gold" /> Generators &amp; Tools
+            <h4 className="text-sm font-bold font-mono text-white uppercase tracking-wider flex items-center gap-2">
+              <Zap className="w-4 h-4 text-brand-gold" /> Generators &amp; Tools
             </h4>
-            <ul className="space-y-2 text-xs text-neutral-400">
-              <li><Link href="/barcode-generator" className="hover:text-brand-gold transition-colors font-medium text-white">Barcode Generator</Link></li>
-              <li><Link href="/password-generator" className="hover:text-brand-gold transition-colors font-medium text-white">Password Generator</Link></li>
-              <li><Link href="/shots" className="hover:text-brand-gold transition-colors font-medium text-brand-gold">Screenshot Studio</Link></li>
+            <ul className="space-y-2.5 text-sm text-neutral-300">
+              <li><Link href="/barcode-generator" className="hover:text-brand-gold transition-colors">Barcode Generator</Link></li>
+              <li><Link href="/password-generator" className="hover:text-brand-gold transition-colors">Password Generator</Link></li>
+              <li><Link href="/shots" className="hover:text-brand-gold transition-colors font-semibold text-brand-gold">Screenshot Studio</Link></li>
               <li><Link href="/screenshot-generator" className="hover:text-brand-gold transition-colors">Screenshot Generator</Link></li>
               <li><Link href="/qr-code-generator" className="hover:text-brand-gold transition-colors">QR Code Generator</Link></li>
               <li><Link href="/qr-scanner" className="hover:text-brand-gold transition-colors">QR Matrix Scanner</Link></li>
@@ -112,14 +112,14 @@ export default function SiteFooter() {
 
           {/* Column 5: Knowledge Guides & Legal */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold font-mono text-white uppercase tracking-wider flex items-center gap-2">
-              <BookOpen className="w-3.5 h-3.5 text-brand-gold" /> Guides &amp; Legal
+            <h4 className="text-sm font-bold font-mono text-white uppercase tracking-wider flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-brand-gold" /> Guides &amp; Legal
             </h4>
-            <ul className="space-y-2 text-xs text-neutral-400">
-              <li><Link href="/about" className="hover:text-brand-gold transition-colors font-medium text-brand-gold">About Us</Link></li>
-              <li><Link href="/editorial" className="hover:text-brand-gold transition-colors font-medium text-brand-gold">Editorial &amp; Testing Policy</Link></li>
-              <li><Link href="/help" className="hover:text-brand-gold transition-colors font-medium text-brand-gold">Help Center &amp; FAQ</Link></li>
-              <li><Link href="/blog" className="hover:text-brand-gold transition-colors font-medium text-white">All Knowledge Guides</Link></li>
+            <ul className="space-y-2.5 text-sm text-neutral-300">
+              <li><Link href="/about" className="hover:text-brand-gold transition-colors font-semibold text-brand-gold">About Us</Link></li>
+              <li><Link href="/editorial" className="hover:text-brand-gold transition-colors font-semibold text-brand-gold">Editorial &amp; Testing Policy</Link></li>
+              <li><Link href="/help" className="hover:text-brand-gold transition-colors font-semibold text-brand-gold">Help Center &amp; FAQ</Link></li>
+              <li><Link href="/blog" className="text-brand-gold hover:underline font-semibold transition-colors">All Knowledge Guides &rarr;</Link></li>
               <li><Link href="/blog/image-compression-guide-2026" className="hover:text-brand-gold transition-colors">Image Compression 2026</Link></li>
               <li><Link href="/blog/client-side-pdf-security" className="hover:text-brand-gold transition-colors">Zero-Upload PDF Security</Link></li>
               <li><Link href="/blog/ats-resume-optimization-guide" className="hover:text-brand-gold transition-colors">ATS Resume Guide</Link></li>
@@ -133,29 +133,29 @@ export default function SiteFooter() {
         </div>
 
         {/* Bottom Bar: Copyright, Language, System Badges */}
-        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-mono">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-300 font-mono">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-neutral-300 text-[11px]">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-neutral-200 text-xs">
               <Globe className="w-3.5 h-3.5 text-brand-gold" />
               <span>English (Global)</span>
             </div>
             <span>© {new Date().getFullYear()} Resizer Tools. All rights reserved.</span>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px]">
-            <Link href="/about" className="hover:text-white transition-colors">About</Link>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+            <Link href="/about" className="hover:text-brand-gold transition-colors">About</Link>
             <span className="text-white/20">•</span>
-            <Link href="/editorial" className="hover:text-white transition-colors">Editorial</Link>
+            <Link href="/editorial" className="hover:text-brand-gold transition-colors">Editorial</Link>
             <span className="text-white/20">•</span>
-            <Link href="/help" className="hover:text-white transition-colors">Help</Link>
+            <Link href="/help" className="hover:text-brand-gold transition-colors">Help</Link>
             <span className="text-white/20">•</span>
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link href="/privacy" className="hover:text-brand-gold transition-colors">Privacy</Link>
             <span className="text-white/20">•</span>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link href="/terms" className="hover:text-brand-gold transition-colors">Terms</Link>
             <span className="text-white/20">•</span>
-            <Link href="/contact" className="hover:text-white transition-colors">Support</Link>
+            <Link href="/contact" className="hover:text-brand-gold transition-colors">Support</Link>
             <span className="text-white/20">•</span>
-            <span className="text-brand-gold">WASM Client Sandbox</span>
+            <span className="text-brand-gold font-semibold">WASM Client Sandbox</span>
           </div>
         </div>
 

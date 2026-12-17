@@ -7,7 +7,14 @@
   --color-brand-gold-light: #F3E5AB;
   --color-brand-gold: #D4AF37;
   --color-brand-gold-dark: #AA7C11;
-  --color-brand-muted: #8E8E93;
+  --color-brand-muted: #C4C8D4;
+
+  --text-xs: 0.84375rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.03125rem;
+  --text-base--line-height: 1.55;
 
   --background-image-gold-gradient: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
   --background-image-glass-gradient: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
@@ -32,10 +39,52 @@ html.light {
 /* Base Body Setup */
 html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   overflow-x: clip;
   margin: 0;
   padding: 0;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Global Typography Visibility & Size Safeguards (Both Light & Dark Themes) */
+.font-light {
+  font-weight: 400 !important;
+}
+
+.text-\[8px\],
+.text-\[9px\],
+.text-\[10px\] {
+  font-size: 0.75rem !important;
+  line-height: 1.4 !important;
+}
+
+.text-\[11px\] {
+  font-size: 0.8125rem !important;
+  line-height: 1.45 !important;
+}
+
+/* High-Contrast Dark Mode Secondary Copy & Card Outlines */
+html:not(.light) .text-neutral-400:not(.dark-banner-card *) {
+  color: #CBD5E1 !important;
+}
+
+html:not(.light) .text-neutral-500:not(.dark-banner-card *) {
+  color: #B4BCC8 !important;
+}
+
+html:not(.light) .text-neutral-600:not(.dark-banner-card *) {
+  color: #94A3B8 !important;
+}
+
+html:not(.light) .placeholder\:text-neutral-600::placeholder,
+html:not(.light) input::placeholder,
+html:not(.light) textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+html:not(.light) .border-white\/5:not(.dark-banner-card):not(.dark-banner-card *) {
+  border-color: rgba(255, 255, 255, 0.11) !important;
 }
 
 /* 🌙 Dark Mode (Default) */
@@ -60,21 +109,98 @@ html.light .bg-\[\#0a0a0a\] {
   color: #111827 !important;
 }
 
-html.light .bg-\[\#121212\],
-html.light .bg-\[\#141414\],
-html.light .bg-\[\#181818\],
-html.light .bg-black,
-html.light .bg-black\/40,
-html.light .bg-black\/30,
-html.light .bg-black\/20,
-html.light nav.bg-black\/85,
-html.light .from-\[\#141414\],
-html.light .from-brand-black {
+html.light .bg-\[\#080808\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#0a0a0a\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#0d0d10\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#111\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#111111\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#121212\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#141414\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#181818\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#18181b\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-\[\#1c1c1c\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-neutral-950:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-neutral-900:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-brand-black:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-brand-obsidian:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-brand-obsidian\/40:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-brand-obsidian\/80:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-brand-obsidian\/90:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/95:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/90:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/85:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/80:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/75:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/70:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/60:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/50:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/40:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/30:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-black\/20:not(.dark-banner-card):not(.dark-banner-card *),
+html.light nav.bg-black\/80,
+html.light nav.bg-black\/85 {
   background-color: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+
+html.light .bg-\[\#080808\]:not(.dark-banner-card),
+html.light .bg-brand-black:not(.dark-banner-card) {
+  background-color: #F8FAFC !important;
+}
+
+html.light nav.bg-black\/80,
+html.light nav.bg-black\/85 {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Porcelain & Soft Slate Gradients in Light Mode (preserving dark hero banner) */
+html.light .from-\[\#141414\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .from-\[\#1c1c1c\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .from-\[\#121212\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .from-brand-black:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .from-brand-black\/80:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .from-brand-obsidian:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .from-black:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .from-neutral-900:not(.dark-banner-card):not(.dark-banner-card *) {
   --tw-gradient-from: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+
+html.light .via-\[\#121212\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .via-\[\#141414\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .via-brand-obsidian:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .via-brand-obsidian\/20:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .via-brand-obsidian\/30:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .via-brand-black:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .via-black:not(.dark-banner-card):not(.dark-banner-card *) {
   --tw-gradient-via: #F8FAFC !important;
+}
+
+html.light .to-\[\#0a0a0a\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .to-\[\#121212\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .to-\[\#141414\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .to-brand-black:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .to-brand-obsidian:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .to-black:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .to-black\/80:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .to-neutral-900:not(.dark-banner-card):not(.dark-banner-card *) {
   --tw-gradient-to: #F1F5F9 !important;
-  border-color: rgba(0, 0, 0, 0.09) !important;
+}
+
+html.light .from-white\/\[0\.02\]:not(.dark-banner-card):not(.dark-banner-card *) {
+  --tw-gradient-from: #FFFFFF !important;
+}
+
+.sticky-table-header {
+  background-color: #1C1910 !important;
+  color: #F3E5AB !important;
+}
+
+html.light .sticky-table-header {
+  background-color: #FEF3C7 !important;
+  color: #78350F !important;
 }
 
 html.light .bg-brand-obsidian,
@@ -202,7 +328,7 @@ html.light .dark-banner-card {
 .dark-banner-card h3,
 .dark-banner-card h4,
 .dark-banner-card p,
-.dark-banner-card span,
+.dark-banner-card span:not(.text-transparent):not(.text-brand-gold):not(.text-brand-gold-light),
 html.light .dark-banner-card .text-white,
 html.light .dark-banner-card .text-white\/90 {
   color: #FFFFFF !important;
@@ -231,92 +357,345 @@ html.light .dark-banner-card button:hover {
   border-color: #D4AF37 !important;
 }
 
-html.light .text-brand-muted {
-  color: #4B5563 !important;
+html.light .text-brand-muted:not(.dark-banner-card *) {
+  color: #475569 !important;
 }
 
-html.light .text-brand-gold {
+html.light .text-brand-gold:not(.dark-banner-card *) {
   color: #854D0E !important;
 }
 
-html.light .text-brand-gold-light {
-  color: #713F12 !important;
+html.light .text-brand-gold-light:not(.dark-banner-card *) {
+  color: #78350F !important;
 }
 
 html.light .bg-clip-text.text-transparent[class*="from-brand-gold"],
-html.light .bg-clip-text.text-transparent[class*="via-brand-gold"] {
-  background-image: linear-gradient(to right, #92400E, #B45309, #78350F) !important;
+html.light .bg-clip-text.text-transparent[class*="via-brand-gold"],
+html.light footer .bg-clip-text.text-transparent {
+  background-image: linear-gradient(to right, #111827, #92400E, #78350F) !important;
 }
 
+.dark-banner-card .bg-clip-text.text-transparent,
 html.light .dark-banner-card .bg-clip-text.text-transparent {
   background-image: linear-gradient(to bottom, #FFF6CC, #D4AF37, #996515) !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
 }
 
-html.light .dark-banner-card .text-brand-gold,
-html.light .bg-black .text-brand-gold {
+html.light .dark-banner-card .text-brand-gold {
   color: #D4AF37 !important;
 }
 
-html.light .text-neutral-200,
-html.light .text-neutral-300,
-html.light .text-neutral-400 {
-  color: #374151 !important;
+html.light .dark-banner-card .text-brand-gold-light {
+  color: #F3E5AB !important;
 }
 
-html.light .text-emerald-400 {
+/* Refine page canvas backgrounds so cards pop over soft Porcelain Slate */
+html.light .bg-\[\#080808\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-brand-black:not(.dark-banner-card):not(.dark-banner-card *) {
+  background-color: #F8FAFC !important;
+}
+
+/* Crisp typographic hierarchy in Light Mode */
+html.light .text-brand-muted:not(.dark-banner-card *) {
+  color: #334155 !important;
+}
+
+html.light .text-neutral-200:not(.dark-banner-card *),
+html.light .text-neutral-300:not(.dark-banner-card *) {
+  color: #0F172A !important;
+}
+
+html.light .text-neutral-400:not(.dark-banner-card *) {
+  color: #334155 !important;
+}
+
+html.light .text-neutral-500:not(.dark-banner-card *),
+html.light .text-neutral-600:not(.dark-banner-card *) {
+  color: #475569 !important;
+}
+
+html.light .bg-brand-obsidian\/40:not(.dark-banner-card):not(.dark-banner-card *) {
+  box-shadow: 0 2px 12px -3px rgba(15, 23, 42, 0.07) !important;
+}
+
+html.light .text-white\/90:not(.dark-banner-card *) { color: #1E293B !important; }
+html.light .text-white\/80:not(.dark-banner-card *) { color: #334155 !important; }
+html.light .text-white\/70:not(.dark-banner-card *),
+html.light .text-white\/60:not(.dark-banner-card *) { color: #475569 !important; }
+html.light .text-white\/20:not(.dark-banner-card *) { color: rgba(15, 23, 42, 0.30) !important; }
+html.light .text-white\/10:not(.dark-banner-card *) { color: rgba(133, 77, 14, 0.22) !important; }
+
+/* Accessible rich accent text in Light Mode */
+html.light .text-emerald-300:not(.dark-banner-card *),
+html.light .text-emerald-400:not(.dark-banner-card *) {
   color: #047857 !important;
 }
 
-html.light .text-blue-400 {
+html.light .text-amber-200:not(.dark-banner-card *),
+html.light .text-amber-300:not(.dark-banner-card *),
+html.light .text-amber-400:not(.dark-banner-card *) {
+  color: #92400E !important;
+}
+
+html.light .text-rose-300:not(.dark-banner-card *),
+html.light .text-rose-400:not(.dark-banner-card *) {
+  color: #B91C1C !important;
+}
+
+html.light .text-blue-300:not(.dark-banner-card *),
+html.light .text-blue-400:not(.dark-banner-card *) {
   color: #1D4ED8 !important;
 }
 
-/* Light Mode Borders & Surface Accents */
-html.light .border-white\/5,
-html.light .border-white\/10,
-html.light .border-white\/15,
-html.light .border-white\/20 {
-  border-color: rgba(0, 0, 0, 0.08) !important;
+html.light .text-purple-300:not(.dark-banner-card *),
+html.light .text-purple-400:not(.dark-banner-card *) {
+  color: #7E22CE !important;
 }
 
-html.light .bg-white\/5,
-html.light .bg-white\/10,
-html.light .bg-white\/\[0\.02\],
-html.light .bg-white\/\[0\.03\] {
-  background-color: rgba(0, 0, 0, 0.04) !important;
+html.light .text-cyan-300:not(.dark-banner-card *),
+html.light .text-cyan-400:not(.dark-banner-card *) {
+  color: #0E7490 !important;
 }
 
-/* Form Controls in Light Mode */
+/* Hover & Group-Hover text contrast fixes in Light Mode */
+html.light .hover\:text-white:not(.dark-banner-card *):hover {
+  color: #0F172A !important;
+}
+
+html.light .hover\:text-brand-gold:not(.dark-banner-card *):hover {
+  color: #92400E !important;
+}
+
+html.light .hover\:text-brand-gold-light:not(.dark-banner-card *):hover {
+  color: #78350F !important;
+}
+
+html.light .hover\:text-neutral-200:not(.dark-banner-card *):hover,
+html.light .hover\:text-neutral-300:not(.dark-banner-card *):hover {
+  color: #0F172A !important;
+}
+
+html.light .group:hover .group-hover\:text-white:not(.dark-banner-card *) {
+  color: #0F172A !important;
+}
+
+html.light .group:hover .group-hover\:text-brand-gold:not(.dark-banner-card *) {
+  color: #92400E !important;
+}
+
+html.light .group:hover .group-hover\:text-brand-gold-light:not(.dark-banner-card *) {
+  color: #78350F !important;
+}
+
+html.light .group:hover .group-hover\:text-neutral-200:not(.dark-banner-card *),
+html.light .group:hover .group-hover\:text-neutral-300:not(.dark-banner-card *) {
+  color: #1E293B !important;
+}
+
+html.light .group:hover .group-hover\:text-blue-300:not(.dark-banner-card *),
+html.light .group:hover .group-hover\:text-blue-400:not(.dark-banner-card *) {
+  color: #1E40AF !important;
+}
+
+html.light .group:hover .group-hover\:text-emerald-300:not(.dark-banner-card *),
+html.light .group:hover .group-hover\:text-emerald-400:not(.dark-banner-card *) {
+  color: #065F46 !important;
+}
+
+html.light .group:hover .group-hover\:text-purple-300:not(.dark-banner-card *),
+html.light .group:hover .group-hover\:text-purple-400:not(.dark-banner-card *) {
+  color: #6B21A8 !important;
+}
+
+/* Light Mode Borders, Dividers, Surfaces & Hover Tints */
+html.light .border-white\/5:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .border-white\/10:not(.dark-banner-card):not(.dark-banner-card *) {
+  border-color: rgba(15, 23, 42, 0.11) !important;
+}
+
+html.light .border-white\/15:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .border-white\/20:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .border-white\/30:not(.dark-banner-card):not(.dark-banner-card *) {
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+html.light .hover\:border-white\/15:hover,
+html.light .hover\:border-white\/20:hover,
+html.light .hover\:border-white\/30:hover {
+  border-color: rgba(146, 64, 14, 0.35) !important;
+}
+
+html.light .divide-white\/5 > :not(:last-child),
+html.light .divide-white\/10 > :not(:last-child),
+html.light .divide-white\/5 > :not(:first-child),
+html.light .divide-white\/10 > :not(:first-child) {
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+
+html.light .bg-white\/\[0\.02\]:not(.dark-banner-card):not(.dark-banner-card *) {
+  background-color: #FFFFFF !important;
+}
+
+html.light tr.bg-white\/\[0\.02\] {
+  background-color: #F8FAFC !important;
+}
+
+html.light .bg-white\/\[0\.03\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-white\/\[0\.04\]:not(.dark-banner-card):not(.dark-banner-card *) {
+  background-color: rgba(15, 23, 42, 0.03) !important;
+}
+
+html.light .bg-white\/5:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-white\/\[0\.05\]:not(.dark-banner-card):not(.dark-banner-card *) {
+  background-color: rgba(15, 23, 42, 0.045) !important;
+}
+
+html.light .bg-white\/\[0\.08\]:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-white\/10:not(.dark-banner-card):not(.dark-banner-card *) {
+  background-color: rgba(15, 23, 42, 0.075) !important;
+}
+
+html.light .bg-white\/15:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .bg-white\/20:not(.dark-banner-card):not(.dark-banner-card *) {
+  background-color: rgba(15, 23, 42, 0.11) !important;
+}
+
+html.light .hover\:bg-white\/\[0\.02\]:not(.dark-banner-card *):hover,
+html.light .hover\:bg-white\/\[0\.03\]:not(.dark-banner-card *):hover,
+html.light .hover\:bg-white\/\[0\.04\]:not(.dark-banner-card *):hover,
+html.light .hover\:bg-white\/\[0\.05\]:not(.dark-banner-card *):hover,
+html.light .hover\:bg-white\/5:not(.dark-banner-card *):hover {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+html.light .hover\:bg-white\/\[0\.08\]:not(.dark-banner-card *):hover,
+html.light .hover\:bg-white\/10:not(.dark-banner-card *):hover,
+html.light .hover\:bg-white\/15:not(.dark-banner-card *):hover,
+html.light .hover\:bg-white\/20:not(.dark-banner-card *):hover {
+  background-color: rgba(15, 23, 42, 0.11) !important;
+}
+
+html.light .hover\:bg-brand-obsidian:not(.dark-banner-card *):hover,
+html.light .hover\:bg-neutral-900:not(.dark-banner-card *):hover,
+html.light .hover\:bg-neutral-800:not(.dark-banner-card *):hover {
+  background-color: #F1F5F9 !important;
+}
+
+/* Preserve readable white text inside dark hero banner & solid accent buttons */
+html.light .dark-banner-card .text-white,
+html.light .bg-emerald-600.text-white,
+html.light .bg-blue-600.text-white,
+html.light .bg-rose-600.text-white {
+  color: #FFFFFF !important;
+}
+
+/* Sticky Table Preview Header Contrast */
+.sticky-table-header {
+  background-color: #1C1910;
+  color: #FDE68A;
+}
+html.light .sticky-table-header {
+  background-color: #FEF3C7 !important;
+  color: #78350F !important;
+}
+
+/* Form Controls & Native Dropdown Options across Themes */
 html.light input[type="text"],
 html.light input[type="number"],
 html.light input[type="password"],
+html.light input[type="email"],
+html.light input[type="search"],
+html.light input[type="url"],
+html.light input[type="tel"],
 html.light textarea,
 html.light select {
   background-color: #FFFFFF !important;
-  color: #111827 !important;
-  border-color: #D1D5DB !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
 }
 
 html.light input::placeholder,
 html.light textarea::placeholder {
-  color: #9CA3AF !important;
+  color: #64748B !important;
+}
+
+html.light select option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+html.dark select option {
+  background-color: #141414;
+  color: #F8FAFC;
 }
 
 /* Light Mode Footer */
 html.light footer {
-  background-color: #F1F3F5 !important;
-  border-top-color: rgba(0, 0, 0, 0.08) !important;
+  background-color: #F1F5F9 !important;
+  border-top-color: rgba(15, 23, 42, 0.09) !important;
 }
 
 html.light footer .text-white {
-  color: #111827 !important;
+  color: #0F172A !important;
 }
 
-/* Modal Backdrop */
-html.light .bg-black\/85,
-html.light .bg-black\/90,
-html.light .bg-black\/80 {
-  background-color: rgba(15, 23, 42, 0.6) !important;
+/* Frosted Navbars vs Modal Backdrop Overlays */
+html.light nav.bg-black\/80,
+html.light nav.bg-black\/85,
+html.light nav.bg-black\/90 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html.light .fixed.bg-black\/85:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .fixed.bg-black\/90:not(.dark-banner-card):not(.dark-banner-card *),
+html.light .fixed.bg-black\/80:not(.dark-banner-card):not(.dark-banner-card *) {
+  background-color: rgba(15, 23, 42, 0.58) !important;
+}
+
+/* Interactive Gold & Accent Hovers in Light Mode (beating !important base surface/border overrides) */
+html.light .group:hover .group-hover\:text-black:not(.dark-banner-card *),
+html.light .hover\:text-black:not(.dark-banner-card *):hover {
+  color: #000000 !important;
+}
+
+html.light .hover\:bg-brand-gold\/5:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  background-color: rgba(212, 175, 55, 0.09) !important;
+}
+html.light .hover\:bg-brand-gold\/10:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  background-color: rgba(212, 175, 55, 0.14) !important;
+}
+html.light .hover\:bg-brand-gold\/15:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  background-color: rgba(212, 175, 55, 0.20) !important;
+}
+html.light .hover\:bg-brand-gold\/20:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  background-color: rgba(212, 175, 55, 0.25) !important;
+}
+
+html.light .hover\:border-brand-gold:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  border-color: #B45309 !important;
+}
+html.light .hover\:border-brand-gold\/30:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-brand-gold\/40:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-brand-gold\/50:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  border-color: rgba(180, 83, 9, 0.45) !important;
+}
+html.light .hover\:border-blue-500\/30:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-blue-500\/40:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-blue-500\/50:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  border-color: rgba(37, 99, 235, 0.45) !important;
+}
+html.light .hover\:border-emerald-400:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-emerald-500\/30:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-emerald-500\/40:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-emerald-500\/50:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  border-color: rgba(5, 150, 105, 0.45) !important;
+}
+html.light .hover\:border-purple-500\/30:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-purple-500\/40:not(.dark-banner-card):not(.dark-banner-card *):hover,
+html.light .hover\:border-purple-500\/50:not(.dark-banner-card):not(.dark-banner-card *):hover {
+  border-color: rgba(147, 51, 234, 0.45) !important;
 }
 
 /* Range Input Fixes */
@@ -357,18 +736,32 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 /* Custom Thin Studio Scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+.custom-scrollbar::-webkit-scrollbar,
+.dropdown-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.02);
-  border-radius: 4px;
+.custom-scrollbar::-webkit-scrollbar-track,
+.dropdown-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.25);
-  border-radius: 4px;
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.dropdown-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.45);
+  border-radius: 9999px;
 }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.5);
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.dropdown-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.75);
+}
+.dropdown-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.45) transparent;
+}
+html.light .dropdown-scroll {
+  scrollbar-color: rgba(146, 64, 14, 0.45) transparent;
+}
+html.light .dropdown-scroll::-webkit-scrollbar-thumb {
+  background: rgba(146, 64, 14, 0.42);
 }

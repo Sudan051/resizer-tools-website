@@ -46,7 +46,7 @@ export default function ShotsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
             <div className="p-3.5 bg-white/[0.02] border border-white/5 rounded-xl space-y-1.5">
-              <h3 className="font-bold text-white font-mono text-[11px] uppercase tracking-wider text-brand-gold">Apple App Store Specifications</h3>
+              <h3 className="font-bold font-mono text-[11px] uppercase tracking-wider text-brand-gold">Apple App Store Specifications</h3>
               <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
                 <li><strong>6.7&quot; Super Retina (iPhone 16 Pro Max, 15 Pro Max)</strong>: 1290 x 2796 px (Portrait)</li>
                 <li><strong>6.5&quot; Display (iPhone 14 Plus, 11 Pro Max)</strong>: 1242 x 2688 px (Portrait)</li>
@@ -56,7 +56,7 @@ export default function ShotsPage() {
             </div>
 
             <div className="p-3.5 bg-white/[0.02] border border-white/5 rounded-xl space-y-1.5">
-              <h3 className="font-bold text-white font-mono text-[11px] uppercase tracking-wider text-brand-gold">Google Play Store Specifications</h3>
+              <h3 className="font-bold font-mono text-[11px] uppercase tracking-wider text-brand-gold">Google Play Store Specifications</h3>
               <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
                 <li><strong>Android Phone Display</strong>: 1080 x 2400 px or 1080 x 1920 px (16:9 / 20:9 ratio)</li>
                 <li><strong>7-inch Tablet Screenshots</strong>: 1200 x 1920 px (minimum 1080 px edge)</li>

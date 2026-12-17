@@ -85,17 +85,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <meta name="color-scheme" content="light dark" />
+        <meta name="google-adsense-account" content="ca-pub-5876595914883924" />
         <script
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('light');document.documentElement.classList.remove('dark');}else{document.documentElement.classList.add('dark');document.documentElement.classList.remove('light');}}catch(e){}})();`
           }}
         />
-        <script
-          async
+      </head>
+      <body className="min-h-full flex flex-col">
+        <Script
+          id="google-adsense"
+          strategy="afterInteractive"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5876595914883924"
           crossOrigin="anonymous"
         />
@@ -114,8 +120,6 @@ gtag('js', new Date());
 gtag('config', 'G-EX4S3GE1DL');`,
           }}
         />
-      </head>
-      <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
