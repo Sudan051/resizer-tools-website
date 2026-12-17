@@ -152,7 +152,7 @@ export default async function ToolSlugPage({ params }: { params: Promise<{ slug:
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@graph": [webAppSchema, howToSchema, faqSchema, breadcrumbSchema]
-          })
+          }).replace(/</g, "\\u003c")
         }}
       />
 
@@ -202,7 +202,7 @@ export default async function ToolSlugPage({ params }: { params: Promise<{ slug:
         </h1>
 
         <p className="text-sm sm:text-base text-brand-muted max-w-2xl mx-auto font-light leading-relaxed">
-          {tool.subtitle || tool.desc} Process your assets 100% locally in browser memory with zero server uploads and maximum speed.
+          {((tool.subtitle || tool.desc || "").trim().replace(/\.$/, ""))}. Process your assets 100% locally in browser memory with zero server uploads and maximum speed.
         </p>
 
         {/* Trust Badges */}

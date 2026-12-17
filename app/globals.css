@@ -91,18 +91,18 @@ html.light .bg-brand-obsidian\/20 {
 
 /* Glassmorphism Panel Class */
 .glass-panel {
-  background: rgba(18, 18, 18, 0.7) !important;
+  background: rgba(14, 14, 14, 0.94) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 html.light .glass-panel {
-  background: rgba(255, 255, 255, 0.88) !important;
+  background: rgba(255, 255, 255, 0.97) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 /* Light Mode Typography Adjustments */
@@ -236,11 +236,20 @@ html.light .text-brand-muted {
 }
 
 html.light .text-brand-gold {
-  color: #9A6B06 !important;
+  color: #854D0E !important;
 }
 
 html.light .text-brand-gold-light {
-  color: #785103 !important;
+  color: #713F12 !important;
+}
+
+html.light .bg-clip-text.text-transparent[class*="from-brand-gold"],
+html.light .bg-clip-text.text-transparent[class*="via-brand-gold"] {
+  background-image: linear-gradient(to right, #92400E, #B45309, #78350F) !important;
+}
+
+html.light .dark-banner-card .bg-clip-text.text-transparent {
+  background-image: linear-gradient(to bottom, #FFF6CC, #D4AF37, #996515) !important;
 }
 
 html.light .dark-banner-card .text-brand-gold,

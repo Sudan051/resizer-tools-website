@@ -153,9 +153,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Article Body */}
         <article className="prose prose-invert max-w-none space-y-6 text-sm text-brand-muted font-light leading-relaxed">
-          {post.content.split("\n\n").map((paragraph, idx) => {
-            if (paragraph.startsWith("# ")) {
-              return null; // Skip main title as it's rendered above
+          {post.content.trim().split(/\n\n+/).map((rawParagraph, idx) => {
+            const paragraph = rawParagraph.trim();
+            if (!paragraph || paragraph.startsWith("# ")) {
+              return null; // Skip empty blocks and duplicate main title
             }
             if (paragraph.startsWith("## ")) {
               return (
@@ -174,7 +175,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             if (paragraph.startsWith("---")) {
               return <hr key={idx} className="border-white/5 my-8" />;
             }
-            if (paragraph.startsWith("- ") || paragraph.startsWith("1. ")) {
+            if (paragraph.startsWith("- ") || paragraph.startsWith("* ") || /^\d+\.\s/.test(paragraph)) {
               const items = paragraph.split("\n");
               const isOrdered = /^\d+\.\s/.test(paragraph);
               const ListTag = isOrdered ? "ol" : "ul";
