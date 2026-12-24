@@ -1,0 +1,174 @@
+.zapcut-shell,
+html.light .zapcut-shell {
+  --zc-bg: #0b0d17;
+  --zc-card: #151824;
+  --zc-accent: #00f5d4;
+  --zc-accent2: #00e676;
+  --zc-text: #ffffff;
+  --zc-body: #d8dce8;
+  --zc-muted: #8e92a4;
+  --zc-border: rgba(255, 255, 255, 0.08);
+
+  min-height: 100vh;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+  background: var(--zc-bg) !important;
+  color: var(--zc-text) !important;
+  line-height: 1.68;
+  padding: 40px 20px;
+}
+
+.zapcut-shell *,
+.zapcut-shell *::before,
+.zapcut-shell *::after {
+  box-sizing: border-box;
+}
+
+.zapcut-container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.zapcut-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--zc-text);
+}
+
+.zapcut-badge {
+  background: linear-gradient(135deg, var(--zc-accent), var(--zc-accent2));
+  color: #0b0d17;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.zapcut-shell h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--zc-text);
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.zapcut-meta {
+  color: var(--zc-muted);
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.zapcut-meta--support {
+  font-size: 15px;
+}
+
+.zapcut-card {
+  background: var(--zc-card);
+  border: 1px solid var(--zc-border);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.zapcut-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--zc-accent);
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.zapcut-card h2.zapcut-heading-spacious {
+  margin-bottom: 12px;
+}
+
+.zapcut-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--zc-text);
+  margin: 14px 0 4px;
+  line-height: 1.4;
+}
+
+.zapcut-card p,
+.zapcut-card li {
+  color: var(--zc-body);
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.zapcut-card p:last-child,
+.zapcut-card ul:last-child {
+  margin-bottom: 0;
+}
+
+.zapcut-card ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0 0 10px;
+}
+
+.zapcut-card strong {
+  color: var(--zc-text);
+  font-weight: 700;
+}
+
+.zapcut-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+  color: var(--zc-accent);
+  background: rgba(0, 245, 212, 0.08);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.zapcut-highlight {
+  border-left: 3px solid var(--zc-accent);
+  padding-left: 14px;
+  color: var(--zc-text) !important;
+}
+
+.zapcut-cta {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--zc-accent), var(--zc-accent2));
+  color: #0b0d17 !important;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.zapcut-cta:hover {
+  opacity: 0.92;
+  text-decoration: none !important;
+}
+
+.zapcut-shell a {
+  color: var(--zc-accent);
+  text-decoration: none;
+}
+
+.zapcut-shell a:hover {
+  text-decoration: underline;
+}
+
+.zapcut-shell footer,
+html.light .zapcut-shell footer {
+  background-color: transparent !important;
+  border: 0 !important;
+  text-align: center;
+  color: var(--zc-muted) !important;
+  font-size: 13px;
+  margin-top: 32px;
+  padding: 0;
+}
